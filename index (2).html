@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marvin x 222</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B231D;
+    --ink-2:#222C24;
+    --pill:#26312A;
+    --pill-line:#3B4A3F;
+    --cream:#F4F1DC;
+    --sage:#8E9A8C;
+    --sage-dim:#6B7A6C;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Newsreader",Georgia,serif;
+    --gut:clamp(1.5rem,5vw,4.5rem);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--cream);
+    font-family:var(--body);font-size:clamp(1.02rem,1.15vw,1.18rem);
+    line-height:1.62;font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:920px;margin:0 auto;padding:0 var(--gut)}
+
+  .eyebrow{
+    font-family:var(--display);font-style:italic;font-size:.72rem;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--sage-dim);
+    margin:0 0 1.1rem;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.6rem var(--gut);
+  }
+  .mark{font-family:var(--display);font-size:1rem;color:var(--sage);letter-spacing:.01em}
+  .mark b{color:var(--cream);font-weight:500}
+  .navlinks{display:flex;gap:.5rem}
+  .navlinks a{
+    font-family:var(--display);font-size:.9rem;text-decoration:none;color:var(--sage);
+    border:1px solid var(--pill-line);border-radius:999px;padding:.42rem 1.05rem;
+    transition:color .25s,border-color .25s,background .25s;
+  }
+  .navlinks a:hover{color:var(--cream);border-color:var(--sage-dim);background:var(--pill)}
+
+  /* ---------- hero ---------- */
+  header{padding:clamp(4.5rem,16vh,10rem) 0 clamp(4rem,12vh,7rem)}
+  .lede{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.75rem,5.1vw,3.5rem);
+    line-height:1.32;color:var(--sage);margin:0;
+    letter-spacing:-.01em;
+  }
+  .slot{
+    display:inline-block;color:var(--cream);
+    background:var(--pill);border:1px solid var(--pill-line);
+    border-radius:999px;padding:.12em .62em .2em;
+    margin:.08em .04em;
+  }
+  #cycle{display:inline-block;min-width:1ch;transition:opacity .4s ease}
+  #cycle.out{opacity:0}
+  /* ---------- video ---------- */
+  /* ---------- sections ---------- */
+  section{padding:clamp(3.4rem,9vh,6rem) 0}
+  .rule{height:1px;background:var(--pill-line);opacity:.55;margin:0}
+  h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.5rem,3.4vw,2.15rem);line-height:1.24;
+    margin:0 0 1.6rem;letter-spacing:-.01em;
+  }
+  h3{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(1.12rem,2vw,1.32rem);margin:0 0 .7rem;letter-spacing:-.005em;
+  }
+  p{margin:0 0 1.15rem;max-width:62ch;color:#E4E2CE}
+  p.quiet{color:var(--sage)}
+  .ilink{
+    color:var(--cream);text-decoration:none;
+    border-bottom:1px solid var(--sage-dim);
+    transition:border-color .25s,color .25s;
+  }
+  .ilink:hover{border-bottom-color:var(--cream)}
+  strong{font-weight:500;color:var(--cream)}
+  em{font-style:italic}
+  .story p:first-of-type{font-size:1.14em}
+
+  .card{
+    background:var(--ink-2);border:1px solid var(--pill-line);
+    border-radius:20px;padding:clamp(1.5rem,3.6vw,2.4rem);
+    margin:0 0 1.4rem;
+  }
+  .card h2{margin-bottom:1.2rem}
+
+  blockquote{
+    margin:0 0 1.5rem;padding:.15rem 0 .15rem 1.4rem;
+    border-left:1px solid var(--sage-dim);
+    font-family:var(--display);font-style:italic;font-weight:300;
+    font-size:1.06em;line-height:1.55;color:var(--cream);
+  }
+  blockquote cite{
+    display:block;margin-top:.75rem;font-style:normal;font-family:var(--body);
+    font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-dim);
+  }
+
+  .sub{margin:2.1rem 0 0;padding-top:1.7rem;border-top:1px solid rgba(59,74,63,.6)}
+  .sub:first-of-type{margin-top:1.6rem}
+
+  /* ---------- message compare ---------- */
+  .msgs{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1.4rem 0 .4rem}
+  .msg{border-radius:16px;padding:1.05rem 1.2rem;font-size:.96rem;line-height:1.5}
+  .msg .tag{
+    display:block;font-family:var(--body);font-size:.7rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--sage-dim);margin-bottom:.6rem;
+  }
+  .msg.now{background:#20291F;border:1px solid var(--pill-line);color:var(--sage)}
+  .msg.next{background:var(--pill);border:1px solid var(--sage-dim);color:var(--cream)}
+  .msg .brk{color:#C4705A}
+  @media(max-width:620px){.msgs{grid-template-columns:1fr}}
+
+  /* ---------- toggle demo ---------- */
+  .demo{
+    margin:1.5rem 0 .3rem;padding:1.3rem 1.4rem;border-radius:16px;
+    background:#20291F;border:1px solid var(--pill-line);
+  }
+  .demorow{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+  .switch{
+    width:52px;height:30px;border-radius:999px;border:1px solid var(--pill-line);
+    background:var(--pill);position:relative;cursor:pointer;flex:none;padding:0;
+    transition:background .3s,border-color .3s;
+  }
+  .switch:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  .knob{
+    position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+    background:var(--sage-dim);transition:transform .32s cubic-bezier(.4,0,.2,1),background .3s;
+  }
+  .switch[aria-checked="true"]{background:#33422F;border-color:var(--sage)}
+  .switch[aria-checked="true"] .knob{transform:translateX(22px);background:var(--cream)}
+  .swlabel{font-family:var(--display);font-size:1.02rem;color:var(--cream)}
+  .demoout{
+    margin:1.1rem 0 0;font-size:.95rem;color:var(--sage);min-height:3.1em;
+    transition:opacity .3s;max-width:52ch;
+  }
+  .demoout.fade{opacity:0}
+
+  /* ---------- links ---------- */
+  .linklist{list-style:none;margin:0;padding:0}
+  .linklist li{border-top:1px solid rgba(59,74,63,.6)}
+  .linklist li:last-child{border-bottom:1px solid rgba(59,74,63,.6)}
+  .linklist a{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;
+    padding:1.05rem .2rem;text-decoration:none;transition:padding-left .3s ease,color .3s;
+  }
+  .linklist a:hover{padding-left:.75rem}
+  .lk{font-family:var(--display);font-size:1.08rem;color:var(--cream)}
+  .lkm{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-dim);text-align:right;flex:none}
+
+  /* ---------- closer ---------- */
+  .closer{text-align:center;padding:clamp(4.5rem,13vh,8rem) 0 clamp(3rem,8vh,5rem)}
+  .closer .line{
+    font-family:var(--display);font-weight:400;color:var(--sage);
+    font-size:clamp(2rem,7vw,3.6rem);letter-spacing:-.015em;
+  }
+  .closer .slot{font-weight:500}
+  .closer p{margin:2rem auto 0;color:var(--sage-dim);font-size:.92rem;max-width:44ch}
+  footer{padding:0 0 3.5rem;text-align:center;color:var(--sage-dim);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="mark">marvin&nbsp;&nbsp;x&nbsp;&nbsp;<b>222</b></span>
+  <span class="navlinks">
+    <a href="#proposal">proposal</a>
+    <a href="#work">work</a>
+  </span>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <p class="lede">
+      let me plan <span class="slot"><span id="cycle">themed dinners</span></span> with your <span class="slot">next city</span>
+    </p>
+  </header>
+
+  <section class="story reveal">
+    <p>Hey 222 team — I'm <a class="ilink" href="https://www.linkedin.com/in/marvin-tai/" target="_blank" rel="noopener">Marvin Tai</a>. I want to be your first community &amp; product intern.</p>
+    <p>I found you by accident. I was in the App Store looking for something that let strangers meet over dinner, because I'd started building it myself. It turned out it already existed and was better than what I had. So I signed up instead.</p>
+    <p>I love talking to strangers. Freshman year I spent two months across <a class="ilink" href="https://www.tiktok.com/@marvin_tai" target="_blank" rel="noopener">Senegal</a>, knocking on doors and eating meals with people I'd never met. I've since run a philosophy book club in Charlotte for people from 7+ countries and <a class="ilink" href="https://www.youtube.com/watch?v=iQubJbaWyAU&amp;t=413s" target="_blank" rel="noopener">interviewed founders</a> across the US about why they're really doing what they're doing.</p>
+    <p>The dinner I still think about started with card games and ended in a two-hour argument about theology. What made it happen was rapport — when people in the room started paying attention to when the table was ready to go deeper. That's the part software can't do yet, and it's the part I'm good at.</p>
+    <p>I can also build and ship what I propose. I'm not a CS major; I taught myself and shipped two apps solo. <a class="ilink" href="https://apps.apple.com/us/app/beloved-bible-verse-prayer/id6759489918" target="_blank" rel="noopener"><strong>Beloved</strong></a> is a devotional iOS app I built, localized, and marketed myself, and I published <a class="ilink" href="https://drive.google.com/file/d/1JCwlUVA7B3shciHdYy5KGjiLBGOhjgbm/view?usp=sharing" target="_blank" rel="noopener">research at CHI 2025</a> on legal AI.</p>
+    <p>I also write. My <a class="ilink" href="https://substack.com/@marvintai" target="_blank" rel="noopener">Substack</a> is about meaning, ambition, and what a life is for.</p>
+    <p class="quiet">Why 222: after looking at everyone doing IRL, you're the only one curating the whole night — the group, the venue, the thing people actually do. But going through the funnel myself, I think you're matching on the wrong layer. The form knows my taste well. It asks about what I believe, but not nearly as much — and in my experience shared values carry a table further than shared interests. That's the first of the proposals below. I want to spend my twenties on something I can stand behind, and this is the thing I was already trying to build.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="proposal">
+    <p class="eyebrow reveal">what i'm proposing</p>
+
+    <div class="card reveal">
+      <h2>1 &nbsp;·&nbsp; community events</h2>
+
+      <blockquote>
+        Every city has its own social heartbeat. We don't want to just copy-paste our playbook.
+        <cite>Brylan Donaldson, head of operations — on the Phoenix expansion</cite>
+      </blockquote>
+
+      <p>That's the whole job. A playbook scales; a heartbeat has to be found, city by city, by someone who shows up and talks to people. That's the work I've been doing for years. I know how to fill a room, and more importantly how to keep it from going flat at minute forty.</p>
+
+      <div class="sub">
+        <h3>weekly themed dinners</h3>
+        <p>I'd host these every week, each one different in nature — nature walks, philosophy, arts, book clubs. A premise, not just a table. Each theme appeals to a different kind of lost human touch, and it's what gives 222 a texture Timeleft and NomadTable don't have.</p>
+      </div>
+
+      <div class="sub">
+        <h3>second degree</h3>
+        <p>Every guest brings one friend. Easier to say yes to, and every dinner brings in new people.</p>
+      </div>
+
+      <div class="sub">
+        <h3>and after phoenix — north carolina</h3>
+        <p>I'm at Duke, which puts me inside the Raleigh–Durham–Charlotte triangle: a market full of recent transplants who don't know anyone, and one nobody is serving. If it's anywhere on the roadmap, I can start finding the heartbeat now.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h2>2 &nbsp;·&nbsp; product</h2>
+      <p>Three proposals, all from going through the funnel myself — about the distance between what 222 promises and what the product currently feels like.</p>
+
+      <div class="sub">
+        <h3>go deeper on values</h3>
+        <p>The curation form already asks about worldview — I'd go further. In my experience running dinners, shared values carry a table further than shared interests: two people who disagree about everything except what matters will talk for three hours, while two people with the same playlist run out at forty minutes. A longer, more layered values section would give the algorithm the layer that actually predicts a good table.</p>
+      </div>
+
+      <div class="sub">
+        <h3>make the texts sound like a person sent them</h3>
+        <p>This is a message I got from the 222 iMessage app. Small thing, but I would propose making the texts sound friendlier and more human. Imagine a friend texting you.</p>
+
+        <div class="msgs">
+          <div class="msg now">
+            <span class="tag">what i got</span>
+            marvin, a friendly reminder to complete the rsvp you requested for the <span class="brk">[08/20 dinner &amp; creative writing games]</span> experience.
+          </div>
+          <div class="msg next">
+            <span class="tag">what i'd send</span>
+            marvin, there's a writing studio downtown that just opened, and you've never done anything like it. eight new friends, you in?
+          </div>
+        </div>
+
+        <!-- Drop your other before/after screenshots in here -->
+      </div>
+
+      <div class="sub">
+        <h3>the serendipity toggle</h3>
+        <p>222 sells chance, but the current algorithm is optimizing for compatibility. I propose an opt-in toggle that still uses your form and your values, but deliberately builds a varied table — including people who don't share your tastes.</p>
+
+        <div class="demo">
+          <div class="demorow">
+            <button class="switch" id="sw" role="switch" aria-checked="false" aria-labelledby="swl"><span class="knob"></span></button>
+            <span class="swlabel" id="swl">serendipity</span>
+          </div>
+          <p class="demoout" id="swout">four people who share your taste in books, your neighbourhood, and roughly your week. a good night, and a predictable one.</p>
+        </div>
+
+        <p>I'd run it as a capped experiment. The obvious risk is that opting out of matching produces worse dinners, or attracts a self-selecting group that makes them worse for everyone else. So the idea I have in mind: limited cohort, defined window, measured on post-dinner ratings and repeat-booking rate against control. If it underperforms, it dies. If it works, it's a new positioning no competitor can copy without abandoning their own matching story.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="work" class="reveal">
+    <p class="eyebrow">things i've made</p>
+    <ul class="linklist">
+      <li><a href="https://apps.apple.com/us/app/beloved-bible-verse-prayer/id6759489918" target="_blank" rel="noopener"><span class="lk">Beloved</span><span class="lkm">ios app · solo founder</span></a></li>
+      <li><a href="https://www.tiktok.com/@marvin_tai" target="_blank" rel="noopener"><span class="lk">documenting life in senegal</span><span class="lkm">short-form video series</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=iQubJbaWyAU&amp;t=413s" target="_blank" rel="noopener"><span class="lk">founder interviews</span><span class="lkm">series</span></a></li>
+      <li><a href="https://substack.com/@marvintai" target="_blank" rel="noopener"><span class="lk">substack</span><span class="lkm">writing</span></a></li>
+      <li><a href="https://drive.google.com/file/d/1JCwlUVA7B3shciHdYy5KGjiLBGOhjgbm/view?usp=sharing" target="_blank" rel="noopener"><span class="lk">CHI 2025 — legal AI</span><span class="lkm">research</span></a></li>
+      <li><a href="https://www.linkedin.com/in/marvin-tai/" target="_blank" rel="noopener"><span class="lk">linkedin</span><span class="lkm">the rest of it</span></a></li>
+    </ul>
+  </section>
+
+  <div class="closer">
+    <div class="line">marvin&nbsp; x &nbsp;<span class="slot">222?</span></div>
+    <p>ready to talk? 👀 &nbsp;<a class="ilink" href="mailto:mtaibuilds@gmail.com">mtaibuilds@gmail.com</a> &nbsp;·&nbsp; <a class="ilink" href="https://www.linkedin.com/in/marvin-tai/" target="_blank" rel="noopener">linkedin</a></p>
+  </div>
+
+</div>
+
+<footer>marvin tai · 2026</footer>
+
+<script>
+(function(){
+  var words=["themed dinners","second degree","strangers who stay","the night after"],i=0,
+      el=document.getElementById("cycle"),
+      reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(el&&!reduce){
+    setInterval(function(){
+      el.classList.add("out");
+      setTimeout(function(){
+        i=(i+1)%words.length;el.textContent=words[i];el.classList.remove("out");
+      },420);
+    },3200);
+  }
+
+  var sw=document.getElementById("sw"),out=document.getElementById("swout");
+  var copy={
+    off:"four people who share your taste in books, your neighbourhood, and roughly your week. a good night, and a predictable one.",
+    on:"still your values, but a wider table — a retired sound engineer, a nurse two shifts off, someone whose taste in everything is nothing like yours."
+  };
+  if(sw){
+    sw.addEventListener("click",function(){
+      var on=sw.getAttribute("aria-checked")==="true";
+      sw.setAttribute("aria-checked",String(!on));
+      out.classList.add("fade");
+      setTimeout(function(){out.textContent=on?copy.off:copy.on;out.classList.remove("fade");},280);
+    });
+  }
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+})();
+</script>
+</body>
+</html>
